@@ -18,9 +18,9 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 @Configuration
 public class SecurityConfig {
- @Bean SecretKey jwtKey(@Value("${app.security.jwt-secret:}") String encoded) {
+ @Bean SecretKey jwtKey(@Value("${app.security.jwt-secret:}") String encoded, org.springframework.core.env.Environment environment) {
    byte[] key;
-   if(encoded.isBlank()) { key=new byte[32]; new java.security.SecureRandom().nextBytes(key); }
+   if(encoded.isBlank()) { if(environment.matchesProfiles("aws","security")) throw new IllegalArgumentException("JWT secret required for secured profile"); key=new byte[32]; new java.security.SecureRandom().nextBytes(key); }
    else { key=Base64.getDecoder().decode(encoded); if(key.length<32) throw new IllegalArgumentException("JWT key must contain at least 32 random bytes"); }
    return new SecretKeySpec(key,"HmacSHA256");
  }
