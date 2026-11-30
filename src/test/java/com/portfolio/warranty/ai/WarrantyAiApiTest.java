@@ -7,6 +7,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest @AutoConfigureMockMvc
+@org.springframework.security.test.context.support.WithMockUser(roles="ADMIN")
 class WarrantyAiApiTest {
  @Autowired MockMvc mvc;
  @Test void disabledWithoutCredentials() throws Exception {
