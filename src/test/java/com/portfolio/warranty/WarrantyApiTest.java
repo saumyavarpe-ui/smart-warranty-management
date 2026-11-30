@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest @AutoConfigureMockMvc
+@org.springframework.security.test.context.support.WithMockUser(roles="ADMIN")
 class WarrantyApiTest {
  @Autowired MockMvc mvc;
  @Autowired ObjectMapper mapper;
